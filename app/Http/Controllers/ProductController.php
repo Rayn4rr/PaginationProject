@@ -14,9 +14,17 @@ class ProductController extends Controller
     {
         // $products = Products::all();
         $keyword = $request->input('keyword');
-
+        $sorting = $request->input('sorting');
+        // $products = Products::where('name', 'like', "%{$keyword}%")->orderBy('name')->get();
         if ($keyword) {
-        $products = $products->where('name', 'like', "%{$keyword}%");
+            $products = $products->where('name', 'like', "%{$keyword}%");
+        }
+        if ($sorting) {
+            if ($sorting == "descending") {
+                $products = $products->orderByDesc('name');
+            } else {
+                $products = $products->orderBy('name');
+            }
         }
         $result = $products->paginate(10);
         return response()->json(['product' => $result]);
@@ -44,14 +52,23 @@ class ProductController extends Controller
     public function show(Products $products, Request $request)
     {
         $keyword = $request->input('keyword');
-
-       if ($keyword) {
-        $products = $products->where('name', 'like', "%{$keyword}%");
-       }
-
+        $sorting = $request->input('sorting');
+        // $descending = $request->input('sorting');
+        // dd($keyword,$sorting);
+        // $products = Products::where('name', 'like', "%{$keyword}%")->orderBy('name')->paginate(10);
+        if ($keyword) {
+            $products = $products->where('name', 'like', "%{$keyword}%");
+        }
+         if ($sorting) {
+            if ($sorting == "descending") {
+                $products = $products->orderByDesc('price');
+            } else {
+                $products = $products->orderBy('price');
+            }
+        }
         $result = $products->paginate(10);
 
-        return view('productView',['product'=>$result]);
+        return view('productView', ['product' => $result]);
     }
 
     /**
