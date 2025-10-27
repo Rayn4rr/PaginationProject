@@ -1,0 +1,2 @@
+- [x] Add validation to CategoryController store and update methods, fix update to use update instead of create
+- [x] Add Validator import and validation to BrandController store and update methods, fix update to use update instead of create

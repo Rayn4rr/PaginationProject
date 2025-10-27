@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('name');
             $table->integer('price');
             $table->integer('stock');
+
+            $table->foreignId('brand_id')->onDelete('cascade');
             $table->timestamps();
         });
     }

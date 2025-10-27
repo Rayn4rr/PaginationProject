@@ -12,6 +12,11 @@ class ProductController extends Controller
      */
     public function index(Request $request, Products $products)
     {
+        //read
+         $products = Products::all();
+        return response()->json(['products' => $products]);
+
+        // Searching
         // $products = Products::all();
         $keyword = $request->input('keyword');
         $sorting = $request->input('sorting');
@@ -43,14 +48,27 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // dd($request->all());
+        //create
+        Products::create($request->all());
+        return response()->json(['message' => 'produk berhasil disimpan'], 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Products $products, Request $request)
+    public function show(Products $products, Request $request, string $id)
     {
+        //
+        $product = Products::findOrFail($id);
+
+        if ($product) {
+            return response()->json(['product' => $product]);
+        } else {
+            return response()->json(['message' => 'produk tidak ditemukan'], 404);
+        }
+
+        //sorting
         $keyword = $request->input('keyword');
         $sorting = $request->input('sorting');
         // $descending = $request->input('sorting');
@@ -82,16 +100,34 @@ class ProductController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Products $products)
+    public function update(Request $request, Products $products, string $id)
     {
-        //
+        Products::where('id',$id)->update([
+            "name"=>$request->name,
+            "price"=>$request->price,
+            "stock"=>$request->stock,
+            "brand_id"=>$request->brand_id,
+            "category_id"=>$request->category_id
+        ]);
+        return response()->json(['message' => 'produk berhasil diperbarui'], 201);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Products $products)
+    public function destroy(Products $products ,string $id)
     {
-        //
+        try {
+            //code...
+            $products = Products::findOrFail($id);
+        } catch (\Throwable $th) {
+            //throw $th;
+             return response()->json(['message' => 'produk tidak ditemukan'], 404);
+        }
+
+
+
+        $products->delete();
+        return response()->json(['message' => 'produk berhasil dihapus']);
     }
 }
