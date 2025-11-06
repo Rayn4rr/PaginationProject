@@ -13,16 +13,21 @@ class ProductController extends Controller
     public function index(Request $request, Products $products)
     {
         //read
-         $products = Products::all();
-        return response()->json(['products' => $products]);
+         $products = Products::query();
+        // return response()->json(['products' => $products]);
 
         // Searching
         // $products = Products::all();
         $keyword = $request->input('keyword');
         $sorting = $request->input('sorting');
+        $filterCategory = $request->input('category_id');
+        // dd($keyword,$sorting,$filterCategory,$request->all());
         // $products = Products::where('name', 'like', "%{$keyword}%")->orderBy('name')->get();
         if ($keyword) {
             $products = $products->where('name', 'like', "%{$keyword}%");
+        }
+        if ($filterCategory) {
+            $products = $products->where('category_id', $filterCategory);
         }
         if ($sorting) {
             if ($sorting == "descending") {
